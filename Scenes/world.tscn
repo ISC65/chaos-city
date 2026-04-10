@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://bu7p4dgrugx1c"]
+
+[ext_resource type="PackedScene" uid="uid://cx1xogl5oaf47" path="res://Scenes/Player.tscn" id="1_a02cp"]
+[ext_resource type="PackedScene" uid="uid://bf4afj17q28by" path="res://Scenes/UI.tscn" id="2_go701"]
+[ext_resource type="Script" uid="uid://bamucmxnwidp0" path="res://Scenes/button.gd" id="3_5a7ea"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a02cp"]
+sky_top_color = Color(0, 0.5372549, 0.14901961, 1)
+sky_horizon_color = Color(0.5232821, 0.64984584, 0.543787, 1)
+ground_horizon_color = Color(0.5232821, 0.64984584, 0.543787, 1)
+
+[sub_resource type="Sky" id="Sky_go701"]
+sky_material = SubResource("ProceduralSkyMaterial_a02cp")
+
+[sub_resource type="Environment" id="Environment_5a7ea"]
+background_mode = 2
+sky = SubResource("Sky_go701")
+tonemap_mode = 2
+
+[sub_resource type="GDScript" id="GDScript_go701"]
+script/source = "extends Node
+
+
+
+func _on_player_damaged(by: Variant, damage: float) -> void:
+	pass # Replace with function body.
+"
+
+[node name="World" type="Node" unique_id=1765402420]
+
+[node name="Environment" type="Node" parent="." unique_id=1558728751]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=1448376181]
+transform = Transform3D(0.93544406, 0.053466897, -0.3494077, 0, 0.9884939, 0.15126084, 0.35347486, -0.14149605, 0.9246807, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=1463239472]
+environment = SubResource("Environment_5a7ea")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1295455351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9580536, 0, -7.1096497)
+use_collision = true
+size = Vector3(44.364838, 1, 47.497498)
+
+[node name="Player" parent="." unique_id=73269320 instance=ExtResource("1_a02cp")]
+transform = Transform3D(-0.99844366, 0, 0.055769254, 0, 1, 0, -0.055769254, 0, -0.99844366, -0.051439285, 0.50000215, -2.91848)
+walkAnimation = "Walk"
+jumpAnimation = "Jump"
+idleAnimation = "Idle"
+
+[node name="The Hud" parent="." unique_id=1992892808 instance=ExtResource("2_go701")]
+
+[node name="Game Manager" type="Node" parent="." unique_id=1241287116]
+script = SubResource("GDScript_go701")
+
+[node name="Button" type="Button" parent="." unique_id=1167958212]
+offset_right = 171.0
+offset_bottom = 88.0
+text = "Hurt
+"
+script = ExtResource("3_5a7ea")
+
+[connection signal="damaged" from="Player" to="Player" method="_on_damaged"]
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

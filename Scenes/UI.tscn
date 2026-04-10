@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://bf4afj17q28by"]
+
+[ext_resource type="Texture2D" uid="uid://dnort3a1foxe7" path="res://Assets/UI/STATUS O METER/STATUS O METER CIRCLE BAR UNDER.png" id="1_dewlx"]
+[ext_resource type="Texture2D" uid="uid://dd6ifnwv5ax2y" path="res://Assets/UI/STATUS O METER/STATUS O METER.png" id="1_nxvpl"]
+[ext_resource type="Texture2D" uid="uid://c4mv5ccfy17yk" path="res://Assets/UI/STATUS O METER/STATUS O METER CIRCLE BAR.png" id="2_dewlx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dewlx"]
+atlas = ExtResource("1_nxvpl")
+region = Rect2(0, 0, 64, 85)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hfhsn"]
+atlas = ExtResource("1_nxvpl")
+region = Rect2(64, 0, 64, 85)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qwshj"]
+atlas = ExtResource("1_nxvpl")
+region = Rect2(128, 0, 64, 85)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_48q88"]
+atlas = ExtResource("1_nxvpl")
+region = Rect2(192, 0, 64, 85)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xjg7p"]
+atlas = ExtResource("1_nxvpl")
+region = Rect2(256, 0, 64, 85)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mg6lk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dewlx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hfhsn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qwshj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_48q88")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xjg7p")
+}],
+"loop": true,
+"name": &"Health",
+"speed": 5.0
+}]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wunin"]
+load_path = "res://.godot/imported/STATUS O METER CIRCLE BAR OVER.png-5f0dbbe736c5c3d94d83069e48f1e6be.ctex"
+
+[sub_resource type="LabelSettings" id="LabelSettings_dewlx"]
+font_size = 10
+
+[node name="HUD" type="Control" unique_id=1992892808]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1156.0
+offset_bottom = 660.0
+
+[node name="The status o meter" type="AnimatedSprite2D" parent="." unique_id=940439406]
+position = Vector2(95, 520)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_mg6lk")
+animation = &"Health"
+frame_progress = 0.9533728
+
+[node name="bar" type="TextureProgressBar" parent="The status o meter" unique_id=2086489190]
+offset_left = -32.5
+offset_top = -42.5
+offset_right = 31.5
+offset_bottom = 20.5
+fill_mode = 5
+nine_patch_stretch = true
+texture_under = ExtResource("1_dewlx")
+texture_over = SubResource("CompressedTexture2D_wunin")
+texture_progress = ExtResource("2_dewlx")
+
+[node name="hp display" type="Label" parent="The status o meter" unique_id=1188438168]
+offset_left = -30.66667
+offset_top = 20.33334
+offset_right = 30.999998
+offset_bottom = 43.33334
+text = "HP:"
+label_settings = SubResource("LabelSettings_dewlx")
+vertical_alignment = 1
+autowrap_mode = 3

@@ -1,0 +1,75 @@
+[gd_resource type="AnimationNodeBlendTree" format=3 uid="uid://dqk6ow5q5bxtp"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_p18to"]
+animation = &"Walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8nasw"]
+animation = &"Throw_Ball_Readying"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_l5tj7"]
+animation = &"Walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_htg03"]
+animation = &"Throw_Ball_Readying"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ob1pk"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wnn4n"]
+animation = &"Throw_Ball_Charging"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_ns0rx"]
+filter_enabled = true
+filters = ["Armature/Skeleton3D:Ankle.L", "Armature/Skeleton3D:Ankle.R", "Armature/Skeleton3D:Back", "Armature/Skeleton3D:Elbow.L", "Armature/Skeleton3D:Elbow.R", "Armature/Skeleton3D:Hand.L", "Armature/Skeleton3D:Hand.R", "Armature/Skeleton3D:Shoulder.L", "Armature/Skeleton3D:Shoulder.R", "Armature/Skeleton3D:Thigh.L", "Armature/Skeleton3D:Thigh.R"]
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_p18to"]
+xfade_time = 0.69
+input_0/name = "Equipped_Walk"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "Charge_Walk"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+input_2/name = "Equiped_Idle"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = true
+input_3/name = "Charge_Idle"
+input_3/auto_advance = false
+input_3/break_loop_at_end = false
+input_3/reset = true
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_8nasw"]
+filter_enabled = true
+filters = ["Armature/Skeleton3D:Ankle.L", "Armature/Skeleton3D:Ankle.R", "Armature/Skeleton3D:Back", "Armature/Skeleton3D:Thigh.L", "Armature/Skeleton3D:Thigh.R"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_p18to"]
+filter_enabled = true
+filters = ["Armature/Skeleton3D:Elbow.L", "Armature/Skeleton3D:Elbow.R", "Armature/Skeleton3D:Hand.L", "Armature/Skeleton3D:Hand.R", "Armature/Skeleton3D:Shoulder.L", "Armature/Skeleton3D:Shoulder.R"]
+
+[resource]
+graph_offset = Vector2(-579.3678, -507.98065)
+nodes/output/position = Vector2(1600, -500)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_wnn4n")
+nodes/Animation/position = Vector2(-560, 200)
+"nodes/charge and walk/node" = SubResource("AnimationNodeBlend2_8nasw")
+"nodes/charge and walk/position" = Vector2(220, 240)
+"nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_p18to")
+"nodes/Animation 2/position" = Vector2(-540, 460)
+"nodes/Animation 3/node" = SubResource("AnimationNodeAnimation_8nasw")
+"nodes/Animation 3/position" = Vector2(-660, -1540)
+"nodes/Animation 4/node" = SubResource("AnimationNodeAnimation_l5tj7")
+"nodes/Animation 4/position" = Vector2(-640, -1260)
+"nodes/equip and walk/node" = SubResource("AnimationNodeBlend2_p18to")
+"nodes/equip and walk/position" = Vector2(240, -1480)
+nodes/Transition/node = SubResource("AnimationNodeTransition_p18to")
+nodes/Transition/position = Vector2(800, -640)
+"nodes/Animation 5/node" = SubResource("AnimationNodeAnimation_htg03")
+"nodes/Animation 5/position" = Vector2(-920, -260)
+"nodes/Animation 6/node" = SubResource("AnimationNodeAnimation_ob1pk")
+"nodes/Animation 6/position" = Vector2(-1020, -800)
+nodes/Blend2/node = SubResource("AnimationNodeBlend2_ns0rx")
+nodes/Blend2/position = Vector2(-340, -760)
+node_connections = [&"output", 0, &"Transition", &"charge and walk", 0, &"Animation", &"charge and walk", 1, &"Animation 2", &"equip and walk", 0, &"Animation 4", &"equip and walk", 1, &"Animation 3", &"Transition", 0, &"equip and walk", &"Transition", 1, &"charge and walk", &"Transition", 2, &"Blend2", &"Blend2", 0, &"Animation 5", &"Blend2", 1, &"Animation 6"]

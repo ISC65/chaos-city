@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://kjuq0q587oow"]
+
+[ext_resource type="PackedScene" uid="uid://b1udwh7k0cx4s" path="res://Assets/Characters/asdf like guy.gltf" id="1_p18to"]
+
+[node name="asdf like guy" unique_id=611153021 instance=ExtResource("1_p18to")]
+
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(930243888) index="0" unique_id=777031218]
+bones/0/position = Vector3(0.040096126, 1.9377354, -0.27651486)
+bones/0/rotation = Quaternion(-2.9802326e-08, 1.1920928e-07, -2.5243543e-29, 1)
+bones/1/rotation = Quaternion(-0.014996368, 0.00015070438, -0.0020860948, 0.99988544)
+bones/2/rotation = Quaternion(-1.10986235e-07, -5.7601152e-08, 0.7071068, 0.7071068)
+bones/3/rotation = Quaternion(0.0058236723, -5.1995972e-05, -0.59675753, 0.80240047)
+bones/4/rotation = Quaternion(0.012982351, -0.002088192, -0.0022148655, 0.9999112)
+bones/5/rotation = Quaternion(5.7601163e-08, -1.1098626e-07, -0.7071068, 0.7071068)
+bones/6/rotation = Quaternion(-0.0021194215, 0.002448948, -0.5647439, 0.8252599)
+bones/7/rotation = Quaternion(0.012982349, 0.002088191, 0.002214864, 0.9999112)
+bones/8/rotation = Quaternion(0.7663617, -0.19343752, -0.59692526, -0.13766585)
+bones/9/rotation = Quaternion(-0.23009928, 0.020077579, -0.057670273, 0.9712494)
+bones/10/rotation = Quaternion(0.7656623, 0.1904442, 0.5978869, -0.1415039)
+bones/11/rotation = Quaternion(-0.2300993, -0.020077558, 0.057670295, 0.9712494)

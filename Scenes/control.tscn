@@ -1,0 +1,31 @@
+[gd_scene load_steps=2 format=3 uid="uid://bxteybwktg7ld"]
+
+[ext_resource type="Script" uid="uid://c0yh22wai3r8f" path="res://Scripts/button.gd" id="1_sjmnu"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 464.0
+offset_top = 224.0
+offset_right = 856.0
+offset_bottom = 448.0
+text = "Test Title screen"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 576.0
+offset_top = 384.0
+offset_right = 688.0
+offset_bottom = 456.0
+script = ExtResource("1_sjmnu")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
