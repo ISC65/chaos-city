@@ -38,7 +38,7 @@ func statusBar():
 	var hsfProgress = healthStatusFace.get_frame_progress()
 	
 	# the original math didnt FUCKING work, this will have to do
-	# this sucks, but it works :D (Code reviewers pls dont absolutely decimate me, im gonna find a better solution)
+	# this sucks, but it works :D
 	if percentage == 100 or percentage > 75:
 		healthStatusFace.set_frame_and_progress(0, hsfProgress)
 	elif percentage == 75 or percentage > 50:
